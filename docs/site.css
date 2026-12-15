@@ -252,6 +252,7 @@ body::before {
 .band.wash { background: var(--wash); }
 .band-head { display: grid; gap: 14px; max-width: 760px; margin-bottom: 48px; }
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.cards.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .card {
   background: var(--panel);
   border: 1px solid var(--rule);
@@ -328,7 +329,7 @@ body::before {
 
 /* ----------------------------------------------------------------- phone */
 @media (max-width: 900px) {
-  .cards, .steps { grid-template-columns: 1fr; }
+  .cards, .cards.four, .steps { grid-template-columns: 1fr; }
   .split, .work-item, .contact { grid-template-columns: 1fr; gap: 28px; }
   .band { padding-block: 64px; }
 }
