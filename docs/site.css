@@ -115,7 +115,7 @@ body::before {
 .brand-name { font-family: var(--display); font-weight: 800; font-size: 19px; letter-spacing: -0.01em; }
 .brand-name span { color: var(--accent); }
 .nav { display: flex; gap: 22px; flex: 1; }
-.nav a { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 15px; }
+.nav a { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 15px; white-space: nowrap; }
 .nav a:hover, .nav a[aria-current="page"] { color: var(--accent-deep); }
 .head-actions { display: flex; gap: 10px; align-items: center; }
 .menu-btn { display: none; }
@@ -328,6 +328,23 @@ body::before {
 .foot-links a { color: var(--ink-2); text-decoration: none; }
 
 /* ----------------------------------------------------------------- phone */
+/* Five products and three pages: below this width the menu would wrap, so it folds into the menu button. */
+@media (max-width: 1240px) {
+  .head-actions .pill.line { display: none; }
+  .nav { gap: 18px; }
+}
+@media (max-width: 1140px) {
+  .nav { display: none; }
+  .menu-btn { display: inline-flex; margin-left: auto; background: none; border: 1.5px solid var(--rule); border-radius: 10px; width: 42px; height: 42px; align-items: center; justify-content: center; color: var(--ink); cursor: pointer; }
+  .head-row { gap: 12px; }
+  .site-head[data-open="true"] .nav {
+    display: grid; position: absolute; left: 0; right: 0; top: 100%;
+    background: var(--bg); border-bottom: 1px solid var(--rule);
+    padding: 12px max(20px, env(safe-area-inset-right, 0px)) 20px max(20px, env(safe-area-inset-left, 0px));
+    gap: 4px;
+  }
+  .site-head[data-open="true"] .nav a { padding: 10px 0; font-size: 17px; }
+}
 @media (max-width: 900px) {
   .cards, .cards.four, .steps { grid-template-columns: 1fr; }
   .split, .work-item, .contact { grid-template-columns: 1fr; gap: 28px; }
@@ -388,11 +405,12 @@ body::before {
 .page-hero .cta-row { justify-content: flex-start; }
 
 /* Product pages: each product's own colour on its hero and main buttons. */
-:root { --draft-board: #15803d; --blitz: #c2410c; --agent-of-staff: #5b21b6; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --draft-board: #4ade80; --blitz: #fb923c; --agent-of-staff: #a78bfa; } }
-:root[data-theme="dark"] { --draft-board: #4ade80; --blitz: #fb923c; --agent-of-staff: #a78bfa; }
+:root { --draft-board: #15803d; --blitz: #c2410c; --agent-of-staff: #5b21b6; --film-room: #0f766e; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --draft-board: #4ade80; --blitz: #fb923c; --agent-of-staff: #a78bfa; --film-room: #2dd4bf; } }
+:root[data-theme="dark"] { --draft-board: #4ade80; --blitz: #fb923c; --agent-of-staff: #a78bfa; --film-room: #2dd4bf; }
 .product-draft-board { --tone: var(--draft-board); }
 .product-blitz { --tone: var(--blitz); }
 .product-agent-of-staff { --tone: var(--agent-of-staff); }
+.product-film-room { --tone: var(--film-room); }
 .product-hero { border-top: 6px solid var(--tone); }
 .product-hero .eyebrow { color: var(--tone); }
